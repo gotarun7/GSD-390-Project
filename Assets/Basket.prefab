@@ -157,4 +157,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bc80e76f497ed8478ccedb24d2359bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasketController
-  moveSpeed: 10
+  moveSpeed: 15

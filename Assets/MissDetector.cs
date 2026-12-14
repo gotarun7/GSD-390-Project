@@ -4,9 +4,13 @@ public class MissDetector : MonoBehaviour
 {
     void OnCollisionEnter(Collision collision)
     {
-        Destroy(collision.gameObject);
+        AppleItem item = collision.gameObject.GetComponent<AppleItem>();
 
-        
-        GameManager.Instance.TriggerLose();
+        if (item == null || !item.isRotten)
+        {
+            GameManager.Instance.LoseLife();
+        }
+
+        Destroy(collision.gameObject);
     }
 }

@@ -2,10 +2,18 @@ using UnityEngine;
 
 public class AppleFall : MonoBehaviour
 {
-    public float extraFallSpeed = 2.5f;
+    public float minFallSpeed = 1.5f;
+    public float maxFallSpeed = 5.5f;
+    private float chosenSpeed;
+
+    void Start()
+    {
+        chosenSpeed = Random.Range(minFallSpeed, maxFallSpeed);
+    }
 
     void Update()
     {
-        transform.Translate(Vector3.down * extraFallSpeed * Time.deltaTime);
+        float speed = chosenSpeed * GameManager.Instance.GetDifficultyMultiplier();
+        transform.Translate(Vector3.down * speed * Time.deltaTime);
     }
 }

@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
 
     [Header("UI References")]
     public TextMeshProUGUI statusText;
+    public TextMeshProUGUI livesText;
+    public TextMeshProUGUI highScoreText;
     public TextMeshProUGUI gameOverText;
     public GameObject startScreenUI;
     public GameObject pauseMenuUI;
@@ -16,12 +18,14 @@ public class GameManager : MonoBehaviour
     public GameObject restartTextUI;
 
     [Header("Game Settings")]
-    public int applesToWin = 10;
+    public int startingLives = 3;
 
     public bool hasStarted = false;
     public bool isGameOver = false;
     private bool isPaused = false;
     private int score = 0;
+    private int highScore = 0;
+    private int lives = 3;
 
     void Awake()
     {
@@ -40,10 +44,13 @@ public class GameManager : MonoBehaviour
         isGameOver = false;
         isPaused = false;
         score = 0;
+        lives = startingLives;
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
 
         if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
         if (gameOverText != null) gameOverText.gameObject.SetActive(false);
         if (restartTextUI != null) restartTextUI.SetActive(false);
+        if (highScoreText != null) highScoreText.text = "Best " + highScore;
 
         if (skipStartScreen)
         {
@@ -55,6 +62,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 0f;
             hasStarted = false;
             if (statusText != null) statusText.text = "";
+            if (livesText != null) livesText.text = "";
             if (startScreenUI != null) startScreenUI.SetActive(true);
             if (pauseHintUI != null) pauseHintUI.SetActive(false);
         }
@@ -93,7 +101,7 @@ public class GameManager : MonoBehaviour
 
         if (startScreenUI != null) startScreenUI.SetActive(false);
         if (pauseHintUI != null) pauseHintUI.SetActive(true);
-        if (statusText != null) statusText.text = "Score 0";
+        UpdateHUD();
     }
 
     public void TogglePause()
@@ -114,24 +122,45 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void AddScore()
+    public void AddScore(int points)
     {
         if (isGameOver) return;
 
-        score++;
-        if (statusText != null) statusText.text = "Score " + score;
+        score += points;
 
-        if (score >= applesToWin)
+        if (score > highScore)
         {
-            EndGame("You Win!");
+            highScore = score;
+            PlayerPrefs.SetInt("HighScore", highScore);
+            PlayerPrefs.Save();
+        }
+
+        UpdateHUD();
+    }
+
+    public void LoseLife()
+    {
+        if (isGameOver) return;
+
+        lives--;
+        UpdateHUD();
+
+        if (lives <= 0)
+        {
+            EndGame("Game Over");
         }
     }
 
-    public void TriggerLose()
+    public float GetDifficultyMultiplier()
     {
-        if (isGameOver) return;
+        return 1f + (score / 5) * 0.1f;
+    }
 
-        EndGame("You Lose!");
+    void UpdateHUD()
+    {
+        if (statusText != null) statusText.text = "Score " + score;
+        if (livesText != null) livesText.text = "Lives " + lives;
+        if (highScoreText != null) highScoreText.text = "Best " + highScore;
     }
 
     void EndGame(string message)

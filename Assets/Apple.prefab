@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5648905386844751583}
   - component: {fileID: 5983770686726054942}
   - component: {fileID: -3454375595611490923}
+  - component: {fileID: 2094193959780146180}
   m_Layer: 0
   m_Name: Apple
   m_TagString: Untagged
@@ -154,3 +155,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AppleFall
   extraFallSpeed: 2.5
+--- !u!114 &2094193959780146180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095477401632103443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fca467f4256da5946957cf79579499e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AppleItem
+  pointValue: 1
+  isRotten: 0
